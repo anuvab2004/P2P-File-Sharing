@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P File Share</title>
+    <link rel="stylesheet" href="/client/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>📁</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📁 P2P File Share</h1>
+            <p class="subtitle">Download shared files directly to your device</p>
+        </header>
+
+        <!-- Files Section -->
+        <div class="files-section">
+            <div class="section-header">
+                <h2>📂 Available Files</h2>
+            </div>
+            
+            <div id="fileList" class="file-list">
+                <div class="loading">Loading files...</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Files are shared over your local network.</p>
+        </footer>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script src="/client/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P File Share Controller</title>
+    <link rel="stylesheet" href="/admin/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>📁</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📁 P2P File Share</h1>
+            <p class="subtitle">HTTP Server with QR Code Sharing</p>
+        </header>
+        
+        <!-- Network Status -->
+        <div class="network-status" id="networkStatus">
+            <div class="status-indicator"></div>
+            <span id="ipAddress">Ready to start</span>
+        </div>
+        
+        <!-- Control Buttons -->
+        <div class="button-grid">
+            <button id="startServerBtn" class="btn btn-primary">
+                <span class="btn-icon">🚀</span>
+                START SERVER
+            </button>
+            
+            <button id="stopServerBtn" class="btn btn-danger" disabled>
+                <span class="btn-icon">🛑</span>
+                STOP SERVER
+            </button>
+        </div>
+        
+        <!-- QR Code Section -->
+        <div id="qrSection" class="qr-section hidden">
+            <h2>Scan to Connect</h2>
+            <div class="qr-container">
+                <img id="qrImage" src="" alt="QR Code">
+            </div>
+            <div class="server-url">
+                <span id="serverUrl"></span>
+                <button class="copy-btn" onclick="copyUrl()" title="Copy URL">📋</button>
+            </div>
+            <p class="hint">Scan with any phone camera or QR reader</p>
+        </div>
+        
+        <!-- Files Section -->
+        <div class="files-section">
+            <div class="section-header">
+                <h2>📂 Shared Files</h2>
+                <label class="upload-btn" for="fileUpload">
+                    <span class="btn-icon">+</span> Add Files
+                </label>
+                <input type="file" id="fileUpload" multiple style="display: none;">
+            </div>
+            
+            <div id="fileList" class="file-list">
+                <div class="loading">Loading files...</div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Drop files into the 'shared' folder or use the upload button above</p>
+        </footer>
+    </div>
+    
+    <script src="/admin/script.js"></script>
+</body>
+</html>
